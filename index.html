@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratap Sahu — Data, Backend, AI &amp; DevOps Engineer</title>
+<meta name="description" content="Pratap Sahu — Data, Backend, AI & DevOps Engineer with 7+ years of experience building petabyte-scale data platforms, Python backends, LLM systems and cloud-native pipelines.">
+<meta name="theme-color" content="#03050b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300f0ff'/%3E%3Cstop offset='.55' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ff2d95'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='3' y='3' width='58' height='58' rx='15' fill='%2303050b' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='monospace' font-weight='700' font-size='25' text-anchor='middle' fill='url(%23g)'%3EPS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="loading">
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="boot">
+    <div class="boot-logo">PS<span class="us">_</span></div>
+    <pre id="bootLog"></pre>
+    <div class="loader-bar"><i id="loaderFill"></i></div>
+    <div class="loader-count mono" id="loaderCount">0%</div>
+  </div>
+</div>
+
+<!-- FIXED LAYERS -->
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="shape-label mono" id="shapeLabel" aria-hidden="true"></div>
+
+<!-- MUSIC PLAYER -->
+<div class="music" id="music">
+  <button id="musicBtn" type="button" aria-label="Play or stop background music" aria-pressed="false"><span id="musicIc">▶</span></button>
+  <canvas id="viz" width="96" height="28" aria-hidden="true"></canvas>
+  <span class="mono" id="musicLabel">Neon Deploy · off</span>
+</div>
+
+<!-- STATUS BAR -->
+<div class="statusbar mono" aria-hidden="true">
+  <span class="sb-git">⎇ main</span><span class="sb-ok">✔ 0 errors</span><span class="sb-file" id="sbFile">home.py</span>
+  <span class="sb-sp"></span>
+  <span id="sbScroll">Ln 0%</span><span class="sb-hide">UTF-8</span><span class="sb-hide">Python 3.12</span><span id="sbClock">00:00</span>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#home" class="logo" aria-label="Pratap Sahu — home">PS<span class="us">_</span></a>
+  <nav class="nav-links" id="navLinks" aria-label="Primary">
+    <a href="#/home" data-spy>Home</a>
+    <a href="#/skills" data-spy>Skills</a>
+    <a href="#/projects" data-spy>Projects</a>
+    <a href="#/blog" data-spy>Blog</a>
+    <a href="#/experience" data-spy>Experience</a>
+    <a href="#/contact" data-spy>Contact</a>
+  </nav>
+  <div class="nav-right">
+    <span class="status-pill mono"><i class="pulse-dot"></i>Open to work</span>
+    <a href="#contact" class="btn btn-sm magnetic">Hire me</a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="section hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="chip mono reveal">&gt;_ <span data-yrs>8</span> YEARS · DATA · BACKEND · AI · DEVOPS</div>
+        <h1 class="reveal">
+          <span class="h1-line">Hello, I'm</span>
+          <span class="gradient-text glitch" id="heroName" data-text="Pratap Sahu">Pratap Sahu</span>
+        </h1>
+        <div class="typed mono reveal"><span class="prompt">~/pratap $</span> <span id="typed"></span><span class="caret"></span></div>
+        <div class="role-chips reveal">
+          <span class="rc d">Data Engineer</span><span class="rc b">Backend Engineer</span><span class="rc a">AI Engineer</span><span class="rc o">DevOps</span>
+        </div>
+        <p class="hero-p reveal">With <span data-yrs>8</span> years of experience, I build petabyte-scale data platforms, high-throughput Python backends, production AI &amp; LLM systems and the cloud-native DevOps pipelines that ship them — end to end, from raw data to reliable, intelligent products.</p>
+        <div class="cta reveal">
+          <a href="#projects" class="btn magnetic">Explore my work
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://docs.google.com/document/d/1i819se9ZNJferIVh2EvHUnlXnZhLYYr-rFYFkH18ERo/export?format=pdf" target="_blank" rel="noopener" class="btn btn-ghost magnetic" id="cvBtn">Download CV
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
+        </div>
+        <div class="socials reveal">
+          <a href="#" class="social magnetic" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+          <a href="https://www.linkedin.com/in/pratap-sahu-921672146" target="_blank" rel="noopener" class="social magnetic" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.64 4.74 6.07v5.88h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4z"/></svg></a>
+          <a href="https://medium.com/@pratapsahoo594" target="_blank" rel="noopener" class="social magnetic" aria-label="Medium blog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4"/></svg></a>
+          <a href="mailto:pratap.sahu@example.com" class="social magnetic" aria-label="Email"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hud hud-top tilt" data-tilt-max="6">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div class="hud-head mono"><span><i class="pulse-dot"></i> STREAM.LOG</span><span id="hudClock">00:00:00</span></div>
+          <div class="hud-log mono" id="hudLog"></div>
+        </div>
+        <div class="hud hud-bot tilt" data-tilt-max="6">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div class="hud-head mono"><span><i class="pulse-dot"></i> SYSTEM.LIVE</span><span>prod-cluster-01</span></div>
+          <div class="metrics">
+            <div><span class="m-l mono">Events / sec</span><b id="mEvents">2.10M</b></div>
+            <div><span class="m-l mono">p99 latency</span><b id="mLat">41<u>ms</u></b></div>
+            <div><span class="m-l mono">Model F1</span><b id="mF1">0.942</b></div>
+          </div>
+          <canvas id="spark" aria-hidden="true"></canvas>
+        </div>
+        <div class="tag t1 mono"><i style="background:var(--c4)"></i>FastAPI · 150k req/s</div>
+        <div class="tag t2 mono"><i style="background:var(--c2)"></i>K8s · 99.99% uptime</div>
+      </div>
+    </div>
+
+    <div class="scroll-hint mono" aria-hidden="true"><span class="mouse"><i></i></span>SCROLL · MORPH</div>
+
+    <div class="stats">
+      <div class="stat reveal"><b><span data-count="8" data-decimals="1" data-yrs-count>8</span></b><span>Years of experience</span></div>
+      <div class="stat reveal"><b><span data-count="60" data-suffix="+">60+</span></b><span>Systems in production</span></div>
+      <div class="stat reveal"><b><span data-count="3" data-suffix="PB+">3PB+</span></b><span>Data processed</span></div>
+      <div class="stat reveal"><b><span data-count="99" data-suffix=".99%">99.99%</span></b><span>Platform uptime</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- TILTED RIBBON -->
+<div class="ribbon-wrap" aria-hidden="true">
+  <div class="ribbon"><div class="ribbon-track" id="ribbonTrack"></div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <div class="portrait tilt" data-tilt-max="8">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div class="p-ring"></div>
+          <div class="p-frame">
+            <span class="mono-ps">PS</span>
+            <img src="assets/pratap.png" alt="Portrait of Pratap Sahu" loading="eager" onerror="this.remove()">
+            <i class="scan-line"></i>
+          </div>
+          <span class="pchip pc1 mono"><span data-yrs>8</span> yrs experience</span>
+          <span class="pchip pc2 mono"><i class="pulse-dot"></i> Open to work</span>
+          <span class="pchip pc3 mono">Data · Backend · AI · DevOps</span>
+        </div>
+        <div class="p-name"><b>Pratap Sahu</b><span>Data · Backend · AI · DevOps Engineer</span></div>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow mono reveal" data-scramble>// ABOUT_ME</p>
+        <h2 class="section-title">Turning <span class="gradient-text">data into intelligent systems</span></h2>
+        <p class="reveal">I'm Pratap Sahu — a data and backend engineer who grew into AI engineering and DevOps. Over <span data-yrs>8</span> years I've built the machinery behind great products: petabyte-scale pipelines, low-latency Python APIs, LLM / RAG systems, and the Kubernetes + CI/CD platforms that run them reliably.</p>
+        <p class="reveal">I own the whole journey of data — ingest, model, serve, and put intelligence on top — and I automate everything around it with infrastructure-as-code and GitOps. I care about reliability, cost, observability and code other engineers love to maintain.</p>
+        <div class="facts">
+          <div class="fact reveal"><span class="fi">👤</span><div><small class="mono">Name</small><b>Pratap Sahu</b></div></div>
+          <div class="fact reveal"><span class="fi">⏳</span><div><small class="mono">Experience</small><b><span data-yrs>8</span> years</b></div></div>
+          <div class="fact reveal"><span class="fi">⚡</span><div><small class="mono">Core stack</small><b>Python · Spark · K8s · LLMs</b></div></div>
+          <div class="fact reveal"><span class="fi">📍</span><div><small class="mono">Location</small><b>Hyderabad,India</b></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <article class="pillar spot tilt reveal" data-tilt-max="6">
+        <div class="pi v"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+        <h3>Data Engineering</h3>
+        <p>Batch &amp; streaming pipelines, lakehouse architecture, data modelling, quality contracts and orchestration at petabyte scale.</p>
+        <div class="ptags mono"><span>Spark</span><span>Kafka</span><span>Airflow</span><span>Databricks</span></div>
+      </article>
+      <article class="pillar spot tilt reveal" data-tilt-max="6">
+        <div class="pi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5M12 17.5h5"/></svg></div>
+        <h3>Backend Engineering</h3>
+        <p>Python microservices, event-driven architectures, REST / gRPC APIs, caching and systems designed for millions of requests.</p>
+        <div class="ptags mono"><span>Python</span><span>FastAPI</span><span>Redis</span><span>gRPC</span></div>
+      </article>
+      <article class="pillar spot tilt reveal" data-tilt-max="6">
+        <div class="pi m"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6.8l3 3.6M7 17.2l3-3.6M14.3 10.9l3-3.5M14.3 13.1l3 3.5"/></svg></div>
+        <h3>AI Engineering</h3>
+        <p>LLM apps, RAG, autonomous agents, fine-tuning and MLOps — evaluated, monitored and shipped with guardrails.</p>
+        <div class="ptags mono"><span>PyTorch</span><span>LangChain</span><span>RAG</span><span>MLflow</span></div>
+      </article>
+      <article class="pillar spot tilt reveal" data-tilt-max="6">
+        <div class="pi o"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></div>
+        <h3>DevOps &amp; Cloud</h3>
+        <p>Kubernetes, Docker, Terraform, GitOps CI/CD and observability — automated, secure, repeatable infrastructure on AWS &amp; Azure.</p>
+        <div class="ptags mono"><span>K8s</span><span>Terraform</span><span>ArgoCD</span><span>AWS</span></div>
+      </article>
+    </div>
+
+    <div class="impact">
+      <div class="section-head center">
+        <p class="eyebrow mono reveal" data-scramble>// IMPACT_AT_A_GLANCE</p>
+        <h3 class="section-title">Numbers that <span class="gradient-text">move the needle</span></h3>
+      </div>
+      <div class="impact-grid">
+        <div class="glass radar-card reveal"><h4 class="mono">Expertise radar</h4><canvas id="radar" aria-label="Radar chart of expertise: Data Eng. 95, Backend 92, AI / ML 88, DevOps 87, Cloud 89, System Design 90, SQL 96" role="img"></canvas></div>
+        <div class="kpis">
+          <div class="glass kpi reveal"><small class="mono">Cloud cost</small><b><span data-count="40" data-prefix="-" data-suffix="%">-40%</span></b><span>reduction on the data platform</span><canvas class="kspark" data-trend="down" data-color="#b6ff3b" aria-hidden="true"></canvas></div>
+          <div class="glass kpi reveal"><small class="mono">Data processed</small><b><span data-count="20" data-suffix="TB">20TB</span></b><span>per day across 50+ pipelines</span><canvas class="kspark" data-trend="up" data-color="#00f0ff" aria-hidden="true"></canvas></div>
+          <div class="glass kpi reveal"><small class="mono">Deploy time</small><b><span data-count="5" data-suffix="min">5min</span></b><span>down from 2 hours via GitOps</span><canvas class="kspark" data-trend="down" data-color="#8b5cf6" aria-hidden="true"></canvas></div>
+          <div class="glass kpi reveal"><small class="mono">Model accuracy</small><b><span data-count="92" data-suffix="%">92%</span></b><span>RAG answer quality in prod</span><canvas class="kspark" data-trend="up" data-color="#ff2d95" aria-hidden="true"></canvas></div>
+        </div>
+      </div>
+      <div class="glass heat-card reveal">
+        <div class="heat-head"><h4>Shipping cadence — last 52 weeks</h4><span class="mono">commits &amp; deploys</span></div>
+        <div class="heat-scroll"><div class="heat" id="heat" aria-hidden="true"></div></div>
+        <div class="heat-legend mono">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div>
+        <div class="heat-tip mono" id="heatTip"></div>
+      </div>
+      <div class="glass snap reveal">
+        <p class="eyebrow mono">// RECRUITER_SNAPSHOT</p>
+        <h3>Quick facts for hiring teams</h3>
+        <div class="snap-grid">
+          <div><small class="mono">Open to</small><b>Senior / Lead Data Engineer · Backend (Python) · AI Engineer · DevOps / Platform</b></div>
+          <div><small class="mono">Work mode</small><b>Remote · Hybrid · On-site</b></div>
+          <div><small class="mono">Notice period</small><b>30 days</b></div>
+          <div><small class="mono">Location</small><b>India · open to relocate</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section class="section" id="pipeline">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow mono reveal" data-scramble>// ARCHITECTURE</p>
+      <h2 class="section-title">Platforms I <span class="gradient-text">design &amp; operate</span></h2>
+      <p class="sub reveal">From raw data to intelligent APIs — and the CI/CD that ships it. Click any stage.</p>
+    </div>
+    <div class="tabs reveal" id="flowTabs" role="tablist">
+      <button class="tab active" data-flow="data" role="tab">Data &amp; AI Platform</button>
+      <button class="tab" data-flow="devops" role="tab">CI/CD &amp; DevOps</button>
+    </div>
+    <div class="flow reveal" id="nodes"></div>
+    <div class="detail glass reveal" id="detail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow mono reveal" data-scramble>// SKILLS_MATRIX</p>
+      <h2 class="section-title">My <span class="gradient-text">technical arsenal</span></h2>
+      <p class="sub reveal">Languages, frameworks and platforms I reach for every day.</p>
+    </div>
+    <div class="tabs reveal" id="skillTabs" role="tablist">
+      <button class="tab active" data-sk="0" role="tab">Data Engineering</button>
+      <button class="tab" data-sk="1" role="tab">Backend</button>
+      <button class="tab" data-sk="2" role="tab">AI / ML</button>
+      <button class="tab" data-sk="3" role="tab">DevOps &amp; Cloud</button>
+    </div>
+    <div class="skill-grid" id="skillGrid"></div>
+
+    <div class="cloud-wrap glass reveal">
+      <div class="cloud-info">
+        <h3>Drag, spin &amp; explore my stack</h3>
+        <p>An interactive 3D cloud of the technologies I use across data, backend, AI and DevOps. Move your mouse over it to steer — or drag to spin.</p>
+        <ul class="legend mono">
+          <li><i style="background:#8b5cf6"></i>Data</li>
+          <li><i style="background:#00f0ff"></i>Backend</li>
+          <li><i style="background:#ff2d95"></i>AI / ML</li>
+          <li><i style="background:#b6ff3b"></i>DevOps &amp; Cloud</li>
+        </ul>
+      </div>
+      <canvas id="cloud" aria-label="Interactive 3D cloud of technologies; drag to spin" role="img"></canvas>
+    </div>
+
+    
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow mono reveal" data-scramble>// PROJECTS</p>
+      <h2 class="section-title">Systems I've <span class="gradient-text">built &amp; shipped</span></h2>
+    </div>
+    <div class="tabs reveal" id="projFilters">
+      <button class="tab active" data-f="all">All</button>
+      <button class="tab" data-f="data">Data</button>
+      <button class="tab" data-f="backend">Backend</button>
+      <button class="tab" data-f="ai">AI</button>
+      <button class="tab" data-f="devops">DevOps</button>
+      <button class="tab" data-f="qa">QA / SDET</button>
+    </div>
+    <div class="proj-grid" id="projGrid"><!-- cards are generated from the PROJECTS list in script.js --></div>
+  </div>
+</section>
+
+<!-- BLOG (auto-synced from Medium) -->
+<section class="section" id="blog">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow mono reveal" data-scramble>// BLOG</p>
+      <h2 class="section-title">Fresh <span class="gradient-text">writing</span> from Medium</h2>
+      <p class="sub reveal">New stories appear here automatically whenever I publish on Medium.</p>
+    </div>
+    <div class="blog-grid" id="blogGrid" aria-live="polite"></div>
+    <div class="blog-foot reveal"><a href="https://medium.com/" id="blogMore" class="btn btn-ghost magnetic" target="_blank" rel="noopener">Read all on Medium ↗</a></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE & EDUCATION -->
+<section class="section" id="education">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow mono reveal" data-scramble>// EXPERIENCE_&amp;_EDUCATION</p>
+      <h2 class="section-title">My <span class="gradient-text">journey</span> so far</h2>
+    </div>
+    <div class="tl-cols">
+      <div class="tl-col">
+        <h3 class="tl-h reveal">💼 Experience</h3>
+        <div class="timeline">
+          <div class="tl-item reveal"><i class="tl-dot"></i><div class="tl-card spot"><span class="tl-date mono">2024 — Present</span><h4>AI Engineer</h4><h5>EXL</h5><p>Building LLM, RAG and agentic AI solutions end to end — from data pipelines and retrieval to evaluation, guardrails and production deployment.</p></div></div>
+          <div class="tl-item reveal"><i class="tl-dot"></i><div class="tl-card spot"><span class="tl-date mono">2022 — 2024</span><h4>Data Engineer</h4><h5>EXL</h5><p>Built and operated large-scale batch and streaming data pipelines and lakehouse models, with orchestration, data-quality checks and performance tuning.</p></div></div>
+          <div class="tl-item reveal"><i class="tl-dot"></i><div class="tl-card spot"><span class="tl-date mono">2021 — 2022</span><h4>Data Engineer</h4><h5>Clairvoyant</h5><p>Designed data engineering solutions for enterprise clients — ingestion, transformation and orchestration pipelines on big data and cloud platforms.</p></div></div>
+          <div class="tl-item reveal"><i class="tl-dot"></i><div class="tl-card spot"><span class="tl-date mono">2019 — 2021</span><h4>Software Developer · Backend Engineer</h4><h5>Innovapath</h5><p>Worked as a Java developer and backend engineer — building and maintaining backend services, REST APIs and integrations.</p></div></div>
+        </div>
+      </div>
+      <div class="tl-col">
+        <h3 class="tl-h reveal">🎓 Academic Journey</h3>
+        <!--
+          HOW TO ADD A DEGREE: copy one whole <div class="tl-item reveal"> … </div> block below,
+          paste it where it belongs (latest first), then edit the date, grade chip (.tl-grade),
+          degree title (h4), institute (h5), description (p) and optional tags.
+        -->
+        <div class="timeline">
+          <div class="tl-item reveal"><i class="tl-dot"></i><div class="tl-card spot"><span class="tl-date mono">2014 — 2018</span><span class="tl-grade mono">8.5 CGPA</span><h4>B.Tech in Computer Science &amp; Engineering</h4><h5>Biju Patnaik University of Technology</h5><p>Core CS foundation — data structures, algorithms, databases and operating systems. Active in the coding club.</p><div class="ptags mono"><span>DSA</span><span>DBMS</span><span>OS</span><span>Networks</span></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="certs">
+      <div class="certs-head reveal">
+        <h3>🏅 Certifications <span class="count mono" id="certCount">00</span></h3>
+        <div class="tabs" id="certFilters"></div>
+      </div>
+      <div class="cert-grid" id="certGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-card spot reveal">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <span class="contact-glow"></span>
+      <div class="contact-left">
+        <p class="eyebrow mono" data-scramble>// CONTACT</p>
+        <h2 class="section-title">Let's build something <span class="gradient-text">intelligent</span></h2>
+        <p class="sub">Hiring for a data platform, backend, AI or DevOps role — or have a product to build? My inbox is open, and I reply within 24 hours.</p>
+        <ul class="c-list">
+          <li><span>✉️</span> pratapsahoo594@gmail.com</li>
+          <li><span>📍</span> India</li>
+        </ul>
+      </div>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="field"><input id="cName" type="text" placeholder=" " autocomplete="name"><label for="cName">Your name</label></div>
+        <div class="field"><input id="cEmail" type="email" placeholder=" " autocomplete="email"><label for="cEmail">Email address</label></div>
+        <div class="field"><textarea id="cMsg" rows="5" placeholder=" "></textarea><label for="cMsg">Tell me about the role or project</label></div>
+        <button class="btn magnetic" type="submit">Send message
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+        <p class="form-note mono" id="formNote" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container foot-in">
+    <p class="mono">© <span id="year">2026</span> Pratap Sahu · built with coffee</p>
+    <a href="#home" class="totop magnetic" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
